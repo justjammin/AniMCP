@@ -33,7 +33,7 @@ export interface CalendarMeta {
 }
 
 export function renderIcs(meta: CalendarMeta, entries: AiringEntry[]): string {
-  const now = Math.floor(Date.now() / 1000);
+  const dtstamp = stamp(Math.floor(Date.now() / 1000));
   const host = new URL(config.publicUrl).host;
   const lines: string[] = [
     "BEGIN:VCALENDAR",
@@ -57,7 +57,7 @@ export function renderIcs(meta: CalendarMeta, entries: AiringEntry[]): string {
       "BEGIN:VEVENT",
       // Stable UID keyed on show+episode so re-syncs update, never duplicate.
       `UID:${e.mediaId}-${e.episode}@${host}`,
-      `DTSTAMP:${stamp(now)}`,
+      `DTSTAMP:${dtstamp}`,
       `DTSTART:${stamp(e.airingAt)}`,
       `DTEND:${stamp(end)}`,
       `SUMMARY:${esc(`${e.title} E${e.episode}`)}`,

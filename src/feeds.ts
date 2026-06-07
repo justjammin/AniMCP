@@ -62,7 +62,7 @@ export async function createFeed(
     id: shortId(),
     name,
     mediaIds: dedupe(mediaIds),
-    ...(query ? { query } : {}),
+    query,
     createdAt: new Date().toISOString(),
   };
   feeds[feed.id] = feed;
