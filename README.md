@@ -1,4 +1,9 @@
-# AniMCP
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/animcp-logo-dark.svg">
+    <img alt="AniMCP" src="assets/animcp-logo-light.svg" width="440">
+  </picture>
+</p>
 
 Turn AniList airing schedules into calendar feeds you can actually subscribe to. Ask Claude
 what's airing this season, pick the shows you care about, and get a `webcal://` link that drops
